@@ -1,0 +1,1756 @@
+basePath: /api
+definitions:
+  model.Measurements:
+    properties:
+      chest:
+        description: 单位：厘米
+        type: number
+      hips:
+        description: 单位：厘米
+        type: number
+      left_arm:
+        description: 单位：厘米
+        type: number
+      left_calf:
+        description: 单位：厘米
+        type: number
+      left_thigh:
+        description: 单位：厘米
+        type: number
+      neck:
+        description: 单位：厘米
+        type: number
+      right_arm:
+        description: 单位：厘米
+        type: number
+      right_calf:
+        description: 单位：厘米
+        type: number
+      right_thigh:
+        description: 单位：厘米
+        type: number
+      waist:
+        description: 单位：厘米
+        type: number
+    type: object
+  model.UserProfile:
+    properties:
+      age:
+        description: 年龄
+        type: integer
+      fitness_goal:
+        description: 健身目标：增肌/减脂/维持/力量
+        type: string
+      fitness_level:
+        description: 健身水平：初级/中级/高级
+        type: string
+      gender:
+        description: 性别：男/女/其他
+        type: string
+    type: object
+  service.CreateBodyMetricInput:
+    properties:
+      height:
+        minimum: 0
+        type: number
+      measurements:
+        $ref: '#/definitions/model.Measurements'
+      recorded_at:
+        type: string
+      weight:
+        type: number
+    required:
+    - recorded_at
+    - weight
+    type: object
+  service.CreateExerciseInput:
+    properties:
+      category:
+        description: 动作类别
+        enum:
+        - chest
+        - back
+        - legs
+        - shoulders
+        - arms
+        - core
+        - cardio
+        type: string
+      description:
+        description: 动作描述
+        type: string
+      difficulty:
+        description: 难度级别
+        enum:
+        - beginner
+        - intermediate
+        - advanced
+        type: string
+      image_url:
+        description: 图片URL
+        type: string
+      muscle_group:
+        description: 目标肌群
+        type: string
+      name:
+        description: 动作名称
+        maxLength: 100
+        minLength: 2
+        type: string
+    required:
+    - category
+    - difficulty
+    - muscle_group
+    - name
+    type: object
+  service.CreateSessionInput:
+    properties:
+      date:
+        type: string
+      details:
+        items:
+          $ref: '#/definitions/service.WorkoutDetailInput'
+        minItems: 1
+        type: array
+      duration:
+        type: integer
+      name:
+        maxLength: 100
+        minLength: 2
+        type: string
+      notes:
+        type: string
+      rating:
+        maximum: 5
+        minimum: 1
+        type: integer
+    required:
+    - date
+    - details
+    - duration
+    - name
+    type: object
+  service.CreateTemplateInput:
+    properties:
+      description:
+        type: string
+      details:
+        items:
+          $ref: '#/definitions/service.TemplateDetailInput'
+        minItems: 1
+        type: array
+      name:
+        maxLength: 100
+        minLength: 2
+        type: string
+    required:
+    - details
+    - name
+    type: object
+  service.LoginInput:
+    properties:
+      password:
+        description: 密码
+        type: string
+      username:
+        description: 用户名
+        type: string
+    required:
+    - password
+    - username
+    type: object
+  service.MainPlanInput:
+    properties:
+      current_weight:
+        type: number
+      end_date:
+        type: string
+      initial_weight:
+        type: number
+      name:
+        type: string
+      target_weight_change:
+        type: number
+      type:
+        type: string
+    required:
+    - current_weight
+    - end_date
+    - initial_weight
+    - name
+    - target_weight_change
+    - type
+    type: object
+  service.RegisterInput:
+    properties:
+      email:
+        description: 邮箱地址
+        type: string
+      password:
+        description: 密码
+        minLength: 6
+        type: string
+      profile:
+        allOf:
+        - $ref: '#/definitions/model.UserProfile'
+        description: 用户个人资料
+      username:
+        description: 用户名
+        maxLength: 50
+        minLength: 3
+        type: string
+    required:
+    - email
+    - password
+    - username
+    type: object
+  service.SpecificPlanInput:
+    properties:
+      cycle_day_data:
+        type: string
+      cycle_start_date:
+        type: string
+      description:
+        type: string
+      name:
+        type: string
+      rest_days:
+        maximum: 6
+        minimum: 0
+        type: integer
+      workout_days:
+        maximum: 7
+        minimum: 1
+        type: integer
+    required:
+    - name
+    - rest_days
+    - workout_days
+    type: object
+  service.TemplateDetailInput:
+    properties:
+      exercise_id:
+        type: integer
+      exercise_name:
+        type: string
+      rest_time:
+        minimum: 0
+        type: integer
+      set_number:
+        type: integer
+      target_reps:
+        type: integer
+      weight:
+        type: number
+    required:
+    - exercise_id
+    - exercise_name
+    - rest_time
+    - target_reps
+    type: object
+  service.UpdateBodyMetricInput:
+    properties:
+      height:
+        minimum: 0
+        type: number
+      measurements:
+        $ref: '#/definitions/model.Measurements'
+      recorded_at:
+        type: string
+      weight:
+        type: number
+    required:
+    - recorded_at
+    - weight
+    type: object
+  service.UpdateExerciseInput:
+    properties:
+      category:
+        description: 动作类别
+        enum:
+        - chest
+        - back
+        - legs
+        - shoulders
+        - arms
+        - core
+        - cardio
+        type: string
+      description:
+        description: 动作描述
+        type: string
+      difficulty:
+        description: 难度级别
+        enum:
+        - beginner
+        - intermediate
+        - advanced
+        type: string
+      image_url:
+        description: 图片URL
+        type: string
+      muscle_group:
+        description: 目标肌群
+        type: string
+      name:
+        description: 动作名称
+        maxLength: 100
+        minLength: 2
+        type: string
+    required:
+    - category
+    - difficulty
+    - muscle_group
+    - name
+    type: object
+  service.UpdateProfileInput:
+    properties:
+      profile:
+        allOf:
+        - $ref: '#/definitions/model.UserProfile'
+        description: 用户个人资料
+    required:
+    - profile
+    type: object
+  service.UpdateSessionInput:
+    properties:
+      date:
+        type: string
+      details:
+        items:
+          $ref: '#/definitions/service.WorkoutDetailInput'
+        minItems: 1
+        type: array
+      duration:
+        type: integer
+      name:
+        maxLength: 100
+        minLength: 2
+        type: string
+      notes:
+        type: string
+      rating:
+        maximum: 5
+        minimum: 1
+        type: integer
+    required:
+    - date
+    - details
+    - duration
+    - name
+    type: object
+  service.UpdateTemplateInput:
+    properties:
+      description:
+        type: string
+      details:
+        items:
+          $ref: '#/definitions/service.TemplateDetailInput'
+        minItems: 1
+        type: array
+      name:
+        maxLength: 100
+        minLength: 2
+        type: string
+    required:
+    - details
+    - name
+    type: object
+  service.WorkoutDetailInput:
+    properties:
+      exercise_id:
+        type: integer
+      exercise_name:
+        type: string
+      reps:
+        type: integer
+      rest_time:
+        minimum: 0
+        type: integer
+      set_number:
+        type: integer
+      status:
+        type: string
+      weight:
+        type: number
+    required:
+    - exercise_name
+    - reps
+    - rest_time
+    - set_number
+    - weight
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@example.com
+    name: API支持
+    url: http://www.example.com/support
+  description: 个人健身管理系统的RESTful API文档
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: 健身管理系统 API
+  version: "1.0"
+paths:
+  /achievements:
+    get:
+      consumes:
+      - application/json
+      description: 获取用户的所有成就记录
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功，返回成就列表
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取用户成就
+      tags:
+      - 数据分析
+  /body-metrics:
+    get:
+      consumes:
+      - application/json
+      description: 获取用户在日期范围内的所有身体指标记录
+      parameters:
+      - description: 开始日期 (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: 结束日期 (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功，返回指标列表
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 日期格式错误
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取身体指标列表
+      tags:
+      - 数据分析
+    post:
+      consumes:
+      - application/json
+      description: 创建新的身体指标记录
+      parameters:
+      - description: 身体指标信息
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/service.CreateBodyMetricInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: 创建成功，返回指标信息
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 创建身体指标记录
+      tags:
+      - 数据分析
+  /body-metrics/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 删除指定的身体指标记录
+      parameters:
+      - description: 指标ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 无效的指标ID
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 删除身体指标记录
+      tags:
+      - 数据分析
+    get:
+      consumes:
+      - application/json
+      description: 根据ID获取单个身体指标记录的详细信息
+      parameters:
+      - description: 指标ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功，返回指标详情
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 无效的指标ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: 指标不存在
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取身体指标详情
+      tags:
+      - 数据分析
+    put:
+      consumes:
+      - application/json
+      description: 更新现有的身体指标记录信息
+      parameters:
+      - description: 指标ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 更新信息
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/service.UpdateBodyMetricInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功，返回指标信息
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 更新身体指标记录
+      tags:
+      - 数据分析
+  /exercises:
+    get:
+      consumes:
+      - application/json
+      description: 获取所有动作，支持按类别和难度过滤，包含系统动作和用户自定义动作
+      parameters:
+      - description: 动作类别过滤
+        in: query
+        name: category
+        type: string
+      - description: 难度级别过滤
+        in: query
+        name: difficulty
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功，返回动作列表
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取动作列表
+      tags:
+      - 动作管理
+    post:
+      consumes:
+      - application/json
+      description: 创建新的自定义动作
+      parameters:
+      - description: 动作信息
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/service.CreateExerciseInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: 创建成功，返回动作信息
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 创建自定义动作
+      tags:
+      - 动作管理
+  /exercises/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 删除指定的自定义动作
+      parameters:
+      - description: 动作ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 无效的动作ID
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: 无权删除此动作
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: 动作不存在
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 删除自定义动作
+      tags:
+      - 动作管理
+    get:
+      consumes:
+      - application/json
+      description: 根据动作ID获取详细信息
+      parameters:
+      - description: 动作ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功，返回动作详情
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 无效的动作ID
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: 无权访问此动作
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: 动作不存在
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取动作详情
+      tags:
+      - 动作管理
+    put:
+      consumes:
+      - application/json
+      description: 更新现有的自定义动作信息
+      parameters:
+      - description: 动作ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 更新信息
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/service.UpdateExerciseInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功，返回动作信息
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: 无权更新此动作
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: 动作不存在
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 更新自定义动作
+      tags:
+      - 动作管理
+  /exercises/custom:
+    get:
+      consumes:
+      - application/json
+      description: 获取当前用户创建的所有自定义动作
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功，返回自定义动作列表
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取用户自定义动作
+      tags:
+      - 动作管理
+  /login:
+    post:
+      consumes:
+      - application/json
+      description: 用户登录获取访问token
+      parameters:
+      - description: 登录信息
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/service.LoginInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 登录成功，返回用户信息和token
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: 用户名或密码错误
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 用户登录
+      tags:
+      - 用户管理
+  /personal-bests:
+    get:
+      consumes:
+      - application/json
+      description: 获取用户的个人最佳训练成绩
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功，返回个人最佳成绩
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取个人最佳成绩
+      tags:
+      - 数据分析
+  /plans/main:
+    delete:
+      consumes:
+      - application/json
+      description: 删除现有的主要训练计划
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 删除主要计划
+      tags:
+      - 计划管理
+    get:
+      consumes:
+      - application/json
+      description: 获取用户的主要训练计划
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功，返回计划信息
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: 计划不存在
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取主要计划
+      tags:
+      - 计划管理
+    post:
+      consumes:
+      - application/json
+      description: 创建新的主要训练计划
+      parameters:
+      - description: 主要计划信息
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/service.MainPlanInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: 创建成功，返回计划信息
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            additionalProperties: true
+            type: object
+        "409":
+          description: 主要计划已存在
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 创建主要计划
+      tags:
+      - 计划管理
+    put:
+      consumes:
+      - application/json
+      description: 更新现有的主要训练计划信息
+      parameters:
+      - description: 更新信息
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/service.MainPlanInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功，返回计划信息
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: 计划不存在
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 更新主要计划
+      tags:
+      - 计划管理
+  /plans/specific:
+    delete:
+      consumes:
+      - application/json
+      description: 删除现有的具体训练计划
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 删除具体计划
+      tags:
+      - 计划管理
+    get:
+      consumes:
+      - application/json
+      description: 获取用户的具体训练计划
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功，返回计划信息
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: 计划不存在
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取具体计划
+      tags:
+      - 计划管理
+    post:
+      consumes:
+      - application/json
+      description: 创建新的具体训练计划
+      parameters:
+      - description: 具体计划信息
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/service.SpecificPlanInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: 创建成功，返回计划信息
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            additionalProperties: true
+            type: object
+        "409":
+          description: 具体计划已存在
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 创建具体计划
+      tags:
+      - 计划管理
+    put:
+      consumes:
+      - application/json
+      description: 更新现有的具体训练计划信息
+      parameters:
+      - description: 更新信息
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/service.SpecificPlanInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功，返回计划信息
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: 计划不存在
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 更新具体计划
+      tags:
+      - 计划管理
+  /profile:
+    get:
+      consumes:
+      - application/json
+      description: 根据用户ID获取个人资料信息
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功，返回用户信息
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: 未授权
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: 用户不存在
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取用户个人资料
+      tags:
+      - 用户管理
+    put:
+      consumes:
+      - application/json
+      description: 更新用户的个人资料信息
+      parameters:
+      - description: 更新信息
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/service.UpdateProfileInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功，返回用户信息
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: 未授权
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: 用户不存在
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 更新用户个人资料
+      tags:
+      - 用户管理
+  /progress/frequency:
+    get:
+      consumes:
+      - application/json
+      description: 获取用户的训练频率统计数据，支持按日期范围过滤
+      parameters:
+      - description: 开始日期 (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: 结束日期 (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功，返回训练频率统计
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 日期格式错误
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取训练频率统计
+      tags:
+      - 数据分析
+  /progress/strength:
+    get:
+      consumes:
+      - application/json
+      description: 获取特定锻炼的力量进步数据，支持按动作ID和日期范围过滤
+      parameters:
+      - description: 动作ID
+        in: query
+        name: exercise_id
+        type: integer
+      - description: 开始日期 (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: 结束日期 (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功，返回力量进步数据
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 参数格式错误
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取力量进步数据
+      tags:
+      - 数据分析
+  /recommendations:
+    get:
+      consumes:
+      - application/json
+      description: 获取基于用户数据的智能训练推荐
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功，返回推荐列表
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取智能推荐
+      tags:
+      - 推荐系统
+  /recommendations/initial-templates:
+    post:
+      consumes:
+      - application/json
+      description: 为用户创建初始训练模板
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 创建成功
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 创建初始训练模板
+      tags:
+      - 推荐系统
+  /register:
+    post:
+      consumes:
+      - application/json
+      description: 创建新用户账号
+      parameters:
+      - description: 注册信息
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/service.RegisterInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: 注册成功，返回用户信息和token
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            additionalProperties: true
+            type: object
+        "409":
+          description: 用户已存在
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 用户注册
+      tags:
+      - 用户管理
+  /workout-templates:
+    get:
+      consumes:
+      - application/json
+      description: 获取用户的所有训练模板
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功，返回模板列表
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取训练模板列表
+      tags:
+      - 训练管理
+    post:
+      consumes:
+      - application/json
+      description: 创建新的训练模板
+      parameters:
+      - description: 模板信息
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/service.CreateTemplateInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: 创建成功，返回模板信息
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 创建训练模板
+      tags:
+      - 训练管理
+  /workout-templates/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 删除指定的训练模板
+      parameters:
+      - description: 模板ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 无效的模板ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: 模板不存在
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 删除训练模板
+      tags:
+      - 训练管理
+    get:
+      consumes:
+      - application/json
+      description: 根据ID获取训练模板的详细信息
+      parameters:
+      - description: 模板ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功，返回模板详情
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 无效的模板ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: 模板不存在
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取训练模板详情
+      tags:
+      - 训练管理
+    put:
+      consumes:
+      - application/json
+      description: 更新现有的训练模板信息
+      parameters:
+      - description: 模板ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 更新信息
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/service.UpdateTemplateInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功，返回模板信息
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: 模板不存在
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 更新训练模板
+      tags:
+      - 训练管理
+  /workouts:
+    get:
+      consumes:
+      - application/json
+      description: 获取用户的所有训练会话，支持日期范围过滤
+      parameters:
+      - description: 开始日期 (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: 结束日期 (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功，返回训练会话列表
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取训练会话列表
+      tags:
+      - 训练管理
+    post:
+      consumes:
+      - application/json
+      description: 创建新的训练会话
+      parameters:
+      - description: 训练会话信息
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/service.CreateSessionInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: 创建成功，返回训练会话信息
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 创建训练会话
+      tags:
+      - 训练管理
+  /workouts/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 删除指定的训练会话
+      parameters:
+      - description: 训练会话ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 无效的会话ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: 训练会话不存在
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 删除训练会话
+      tags:
+      - 训练管理
+    get:
+      consumes:
+      - application/json
+      description: 根据ID获取训练会话的详细信息
+      parameters:
+      - description: 训练会话ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功，返回训练会话详情
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 无效的会话ID
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: 训练会话不存在
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 获取训练会话详情
+      tags:
+      - 训练管理
+    put:
+      consumes:
+      - application/json
+      description: 更新现有的训练会话信息
+      parameters:
+      - description: 训练会话ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 更新信息
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/service.UpdateSessionInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功，返回训练会话信息
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: 训练会话不存在
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: 服务器内部错误
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: 更新训练会话
+      tags:
+      - 训练管理
+schemes:
+- http
+- https
+securityDefinitions:
+  ApiKeyAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

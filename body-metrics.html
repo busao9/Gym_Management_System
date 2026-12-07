@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健身管理系统 - 身体指标</title>
+    <link rel="stylesheet" href="/html/css/style.css">
+    <link rel="icon" href="/html/images/SHI·MIZ_B.png" type="image/png">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏导航 -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <a href="dashboard.html" class="logo-link">
+                        <img id="logo-image" src="/html/images/SHI·MIZ.png" alt="SHI·MIZ" style="max-width: 100%; height: auto; border-radius: 4px;">
+                    </a>
+                </div>
+                <h1>健身管理系统</h1>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-home"></i> 仪表盘
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="trainings.html" class="nav-link">
+                        <i class="fas fa-calendar-alt"></i> 训练管理
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="create-workout.html" class="nav-link">
+                        <i class="fas fa-plus-circle"></i> 创建训练
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="exercises.html" class="nav-link">
+                        <i class="fas fa-list"></i> 动作库
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="body-metrics.html" class="nav-link active">
+                        <i class="fas fa-weight"></i> 身体指标
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="analytics.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i> 数据分析
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">
+                        <i class="fas fa-user"></i> 个人设置
+                    </a>
+                </li>
+            </ul>
+            <!-- 深色模式切换按钮 -->
+            <div class="sidebar-footer">
+                <button class="btn btn-sm" id="theme-toggle" onclick="toggleDarkMode()">
+                    <i class="fas fa-moon"></i> 深色模式
+                </button>
+            </div>
+        </nav>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 页面头部 -->
+            <header class="header">
+                <h2 id="page-title">身体指标</h2>
+                <div id="user-info" class="user-info">
+                    <!-- 用户信息将由JavaScript填充 -->
+                </div>
+            </header>
+
+            <!-- 身体指标记录区域 -->
+            <section id="body-metrics-section" class="content-section">
+                <div class="section-header">
+                    <h3>身体指标记录</h3>
+                    <button class="btn" onclick="showCreateBodyMetricForm()">记录身体指标</button>
+                </div>
+                
+                <!-- 创建身体指标表单 -->
+                <div id="create-body-metric-form" class="form-container" style="display: none;">
+                    <h4>记录身体指标</h4>
+                    <div class="form-row">
+                    <div class="form-group">
+                        <label for="body-metric-date">记录日期</label>
+                        <input type="date" id="body-metric-date">
+                    </div>
+                    <div class="form-group">
+                        <label for="body-metric-height">身高 (cm)</label>
+                        <input type="number" id="body-metric-height" placeholder="175">
+                    </div>
+                    <div class="form-group">
+                        <label for="body-metric-weight">体重 (kg)</label>
+                        <input type="number" id="body-metric-weight" placeholder="70" step="0.1">
+                    </div>
+                </div>
+                    
+                    <h5>身体围度 (cm)</h5>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="body-metric-chest">胸围</label>
+                            <input type="number" id="body-metric-chest" placeholder="100" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="body-metric-waist">腰围</label>
+                            <input type="number" id="body-metric-waist" placeholder="85" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="body-metric-hips">臀围</label>
+                            <input type="number" id="body-metric-hips" placeholder="95" step="0.1">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="body-metric-left-arm">左上臂</label>
+                            <input type="number" id="body-metric-left-arm" placeholder="35" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="body-metric-right-arm">右上臂</label>
+                            <input type="number" id="body-metric-right-arm" placeholder="35" step="0.1">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="body-metric-left-thigh">左大腿</label>
+                            <input type="number" id="body-metric-left-thigh" placeholder="55" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="body-metric-right-thigh">右大腿</label>
+                            <input type="number" id="body-metric-right-thigh" placeholder="55" step="0.1">
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-secondary" onclick="hideCreateBodyMetricForm()">取消</button>
+                        <button class="btn" onclick="saveBodyMetric()">保存记录</button>
+                    </div>
+                </div>
+                
+                <!-- 身体指标历史记录 -->
+                <div id="body-metrics-history">
+                    <!-- 历史记录将由JavaScript填充 -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="/html/js/app.js"></script>
+    
+    <script>
+        // 确保DOM完全加载后再执行
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('=== DOMContentLoaded 事件触发 ===');
+            // 初始化页面
+            initPage();
+        });
+        
+        // 初始化页面函数
+        async function initPage() {
+            console.log('=== initPage 函数开始执行 ===');
+            
+            // 强制显示内容区域
+            const contentSection = document.getElementById('body-metrics-section');
+            if (contentSection) {
+                contentSection.style.display = 'block';
+                console.log('已强制显示 body-metrics-section 元素');
+            }
+            
+            // 检查Auth对象是否存在
+            console.log('Auth 对象是否存在:', typeof Auth);
+            if (Auth) {
+                console.log('Auth.isAuthenticated 方法是否存在:', typeof Auth.isAuthenticated);
+                // 检查用户是否已认证
+                const isAuth = Auth.isAuthenticated();
+                console.log('用户是否已认证:', isAuth);
+                if (!isAuth) {
+                    console.log('用户未认证，跳转到登录页面');
+                    window.location.href = '/html/login.html';
+                    return;
+                }
+            } else {
+                console.error('Auth 对象不存在!');
+            }
+            
+            // 加载身体指标历史数据
+            console.log('开始加载身体指标历史数据');
+            await loadBodyMetricsHistory();
+            console.log('身体指标历史数据加载完成');
+            console.log('=== initPage 函数执行结束 ===');
+        }
+        
+        // 当前正在编辑的身体指标ID，null表示新建
+        let editingMetricId = null;
+        
+        // 保存最新的身体指标数据，用于新增记录时填充默认值
+        let latestBodyMetric = null;
+        
+        // 显示创建/编辑身体指标表单
+        function showCreateBodyMetricForm() {
+            console.log('=== showCreateBodyMetricForm 函数开始执行 ===');
+            
+            // 检查重置函数是否存在
+            console.log('resetBodyMetricForm 函数是否存在:', typeof resetBodyMetricForm);
+            
+            // 重置表单
+            resetBodyMetricForm();
+            console.log('表单重置完成');
+            
+            // 检查表单元素是否存在
+            const formElement = document.getElementById('create-body-metric-form');
+            console.log('create-body-metric-form 元素是否存在:', formElement);
+            if (formElement) {
+                console.log('修改前的 display 样式:', formElement.style.display);
+                formElement.style.display = 'block';
+                console.log('修改后的 display 样式:', formElement.style.display);
+            } else {
+                console.error('create-body-metric-form 元素不存在!');
+            }
+            
+            // 检查标题元素是否存在
+            const titleElement = document.querySelector('#create-body-metric-form h4');
+            console.log('标题元素是否存在:', titleElement);
+            if (titleElement) {
+                console.log('修改前的标题:', titleElement.textContent);
+                titleElement.textContent = '记录身体指标';
+                console.log('修改后的标题:', titleElement.textContent);
+            } else {
+                console.error('标题元素不存在!');
+            }
+            
+            console.log('=== showCreateBodyMetricForm 函数执行结束 ===');
+        }
+        
+        // 隐藏创建/编辑身体指标表单
+        function hideCreateBodyMetricForm() {
+            document.getElementById('create-body-metric-form').style.display = 'none';
+            editingMetricId = null; // 重置编辑状态
+        }
+        
+        // 重置身体指标表单
+        function resetBodyMetricForm() {
+            console.log('=== resetBodyMetricForm 函数开始执行 ===');
+            
+            // 设置默认日期为今天
+            const today = new Date();
+            const formattedDate = today.toISOString().split('T')[0];
+            console.log('今天的日期:', formattedDate);
+            
+            // 手动重置所有表单输入元素的值
+            const formInputs = [
+                'body-metric-date',
+                'body-metric-height',
+                'body-metric-weight',
+                'body-metric-chest',
+                'body-metric-waist',
+                'body-metric-hips',
+                'body-metric-left-arm',
+                'body-metric-right-arm',
+                'body-metric-left-thigh',
+                'body-metric-right-thigh'
+            ];
+            
+            // 检查是否有最新的身体指标数据
+            console.log('是否有最新的身体指标数据:', latestBodyMetric ? '是' : '否');
+            
+            formInputs.forEach(inputId => {
+                const input = document.getElementById(inputId);
+                if (input) {
+                    let value = '';
+                    
+                    // 日期输入框总是设置为当天日期
+                    if (inputId === 'body-metric-date') {
+                        value = formattedDate;
+                    } else if (latestBodyMetric) {
+                        // 其他输入框根据latestBodyMetric数据设置默认值
+                        switch (inputId) {
+                            case 'body-metric-height':
+                                value = latestBodyMetric.height || '';
+                                break;
+                            case 'body-metric-weight':
+                                value = latestBodyMetric.weight || '';
+                                break;
+                            case 'body-metric-chest':
+                                value = latestBodyMetric.measurements.chest || '';
+                                break;
+                            case 'body-metric-waist':
+                                value = latestBodyMetric.measurements.waist || '';
+                                break;
+                            case 'body-metric-hips':
+                                value = latestBodyMetric.measurements.hips || '';
+                                break;
+                            case 'body-metric-left-arm':
+                                value = latestBodyMetric.measurements.left_arm || '';
+                                break;
+                            case 'body-metric-right-arm':
+                                value = latestBodyMetric.measurements.right_arm || '';
+                                break;
+                            case 'body-metric-left-thigh':
+                                value = latestBodyMetric.measurements.left_thigh || '';
+                                break;
+                            case 'body-metric-right-thigh':
+                                value = latestBodyMetric.measurements.right_thigh || '';
+                                break;
+                        }
+                    }
+                    
+                    input.value = value;
+                    console.log(`${inputId} 输入框值已设置为: ${value}`);
+                } else {
+                    console.error(`${inputId} 元素不存在!`);
+                }
+            });
+            
+            // 重置编辑状态
+            editingMetricId = null;
+            console.log('editingMetricId 已重置为:', editingMetricId);
+            
+            console.log('=== resetBodyMetricForm 函数执行结束 ===');
+        }
+        
+        // 保存身体指标（创建或更新）
+        async function saveBodyMetric() {
+            const date = document.getElementById('body-metric-date').value;
+            const height = document.getElementById('body-metric-height').value;
+            const weight = document.getElementById('body-metric-weight').value;
+            const chest = document.getElementById('body-metric-chest').value;
+            const waist = document.getElementById('body-metric-waist').value;
+            const hips = document.getElementById('body-metric-hips').value;
+            const leftArm = document.getElementById('body-metric-left-arm').value;
+            const rightArm = document.getElementById('body-metric-right-arm').value;
+            const leftThigh = document.getElementById('body-metric-left-thigh').value;
+            const rightThigh = document.getElementById('body-metric-right-thigh').value;
+
+            if (!weight) {
+                alert('请填写体重');
+                return;
+            }
+
+            try {
+                // 构建身体指标数据
+                const bodyMetricData = {
+                    height: parseFloat(height) || 0,
+                    weight: parseFloat(weight),
+                    measurements: {
+                        chest: parseFloat(chest) || 0,
+                        waist: parseFloat(waist) || 0,
+                        hips: parseFloat(hips) || 0,
+                        left_arm: parseFloat(leftArm) || 0,
+                        right_arm: parseFloat(rightArm) || 0,
+                        left_thigh: parseFloat(leftThigh) || 0,
+                        right_thigh: parseFloat(rightThigh) || 0
+                    }
+                };
+                
+                // 如果用户选择了日期，才添加recorded_at字段
+                if (date) {
+                    // 将日期字符串转换为ISO 8601格式
+                    const isoDate = new Date(date).toISOString();
+                    bodyMetricData.recorded_at = isoDate;
+                }
+                
+                // 调试：打印发送到后端的数据
+                console.log('发送到后端的数据:', bodyMetricData);
+                
+                let message;
+                let response;
+                if (editingMetricId) {
+                    // 更新现有记录
+                    response = await API.updateBodyMetric(editingMetricId, bodyMetricData);
+                    message = '身体指标更新成功';
+                } else {
+                    // 创建新记录
+                    response = await API.createBodyMetric(bodyMetricData);
+                    message = '身体指标记录成功';
+                }
+                
+                // 调试：打印后端响应
+                console.log('后端响应:', response);
+                
+                alert(message);
+                hideCreateBodyMetricForm();
+                loadBodyMetricsHistory();
+            } catch (error) {
+                // 调试：打印详细错误信息
+                console.error('操作失败:', error);
+                console.error('错误堆栈:', error.stack);
+                alert('操作失败: ' + error.message);
+            }
+        }
+        
+        // 加载身体指标历史数据
+        async function loadBodyMetricsHistory() {
+            const bodyMetricsHistory = document.getElementById('body-metrics-history');
+            
+            // 显示加载状态
+            bodyMetricsHistory.innerHTML = '<div class="loading">加载中...</div>';
+            
+            try {
+                // 调用API获取身体指标历史数据
+                const response = await API.getBodyMetrics();
+                let metrics = response.metrics || [];
+                
+                // 按日期倒序排序
+                metrics.sort((a, b) => new Date(b.recorded_at) - new Date(a.recorded_at));
+                
+                // 保存最新的身体指标数据
+                if (metrics.length > 0) {
+                    latestBodyMetric = metrics[0];
+                    console.log('保存最新的身体指标数据:', latestBodyMetric);
+                }
+                
+                if (metrics.length === 0) {
+                    bodyMetricsHistory.innerHTML = '<div class="empty-state"><h3>还没有身体指标记录</h3><p>记录你的第一个身体指标数据吧！</p></div>';
+                    return;
+                }
+                
+                // 渲染历史记录
+                bodyMetricsHistory.innerHTML = `
+                    <div class="body-metrics-history-list">
+                        ${metrics.map(metric => `
+                            <div class="body-metric-item">
+                                <div class="body-metric-header">
+                                    <h4>${new Date(metric.recorded_at).toLocaleDateString()}</h4>
+                                    <span class="body-metric-weight">体重：${metric.weight.toFixed(1)} kg</span>
+                                </div>
+                                <div class="body-metric-details">
+                                    <div class="body-metric-basic">
+                                        <span>身高: ${metric.height.toFixed(1)} cm</span>
+                                    </div>
+                                    <div class="body-metric-measurements">
+                                        <span>胸围: ${metric.measurements.chest.toFixed(1)} cm</span>
+                                        <span>腰围: ${metric.measurements.waist.toFixed(1)} cm</span>
+                                        <span>臀围: ${metric.measurements.hips.toFixed(1)} cm</span>
+                                        <span>左上臂: ${metric.measurements.left_arm.toFixed(1)} cm</span>
+                                        <span>右上臂: ${metric.measurements.right_arm.toFixed(1)} cm</span>
+                                        <span>左大腿: ${metric.measurements.left_thigh.toFixed(1)} cm</span>
+                                        <span>右大腿: ${metric.measurements.right_thigh.toFixed(1)} cm</span>
+                                    </div>
+                                    <div class="body-metric-actions">
+                                        <button class="btn btn-sm" onclick="editBodyMetric(${metric.id})">编辑</button>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteBodyMetric(${metric.id})">删除</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } catch (error) {
+                bodyMetricsHistory.innerHTML = `<div class="error-state"><h3>加载失败</h3><p>无法加载身体指标历史数据：${error.message}</p></div>`;
+                console.error('加载身体指标历史数据失败:', error);
+            }
+        }
+        
+        // 编辑身体指标
+        async function editBodyMetric(id) {
+            try {
+                // 获取要编辑的身体指标数据
+                const response = await API.getBodyMetric(id);
+                const metric = response.metric;
+                
+                if (!metric) {
+                    alert('未找到身体指标数据');
+                    return;
+                }
+                
+                // 将日期转换为 YYYY-MM-DD 格式，适合 input type="date" 使用
+                const metricDate = new Date(metric.recorded_at);
+                const formattedDate = metricDate.toISOString().split('T')[0];
+                
+                // 填充表单数据
+                document.getElementById('body-metric-date').value = formattedDate;
+                document.getElementById('body-metric-height').value = metric.height || '';
+                document.getElementById('body-metric-weight').value = metric.weight;
+                document.getElementById('body-metric-chest').value = metric.measurements.chest || '';
+                document.getElementById('body-metric-waist').value = metric.measurements.waist || '';
+                document.getElementById('body-metric-hips').value = metric.measurements.hips || '';
+                document.getElementById('body-metric-left-arm').value = metric.measurements.left_arm || '';
+                document.getElementById('body-metric-right-arm').value = metric.measurements.right_arm || '';
+                document.getElementById('body-metric-left-thigh').value = metric.measurements.left_thigh || '';
+                document.getElementById('body-metric-right-thigh').value = metric.measurements.right_thigh || '';
+                
+                // 设置当前编辑的指标ID
+                editingMetricId = id;
+                
+                // 显示编辑表单
+                document.getElementById('create-body-metric-form').style.display = 'block';
+                document.querySelector('#create-body-metric-form h4').textContent = '编辑身体指标';
+            } catch (error) {
+                alert('加载身体指标数据失败: ' + error.message);
+            }
+        }
+        
+        // 删除身体指标
+        async function deleteBodyMetric(id) {
+            if (confirm('确定要删除这条身体指标记录吗？此操作不可恢复。')) {
+                try {
+                    // 调用API删除身体指标
+                    await API.deleteBodyMetric(id);
+                    alert('身体指标记录已删除');
+                    // 重新加载历史记录
+                    await loadBodyMetricsHistory();
+                } catch (error) {
+                    alert('删除身体指标失败: ' + error.message);
+                }
+            }
+        }
+
+        // 深色模式切换功能
+        function toggleDarkMode() {
+            const body = document.body;
+            const themeToggle = document.getElementById('theme-toggle');
+            const logoImage = document.getElementById('logo-image');
+            
+            // 切换深色模式类
+            body.classList.toggle('dark-mode');
+            
+            // 更新按钮文本和图标
+            if (body.classList.contains('dark-mode')) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i> 浅色模式';
+                // 切换到深色模式LOGO
+                if (logoImage) {
+                    logoImage.src = '/html/images/SHI·MIZ_B.png';
+                }
+                // 保存到本地存储
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i> 深色模式';
+                // 切换到浅色模式LOGO
+                if (logoImage) {
+                    logoImage.src = '/html/images/SHI·MIZ.png';
+                }
+                // 保存到本地存储
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // 初始化主题
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const body = document.body;
+            const themeToggle = document.getElementById('theme-toggle');
+            const logoImage = document.getElementById('logo-image');
+            
+            if (savedTheme === 'dark') {
+                body.classList.add('dark-mode');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i> 浅色模式';
+                // 显示深色模式LOGO
+                if (logoImage) {
+                    logoImage.src = '/html/images/SHI·MIZ_B.png';
+                }
+            } else {
+                body.classList.remove('dark-mode');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i> 深色模式';
+                // 显示浅色模式LOGO
+                if (logoImage) {
+                    logoImage.src = '/html/images/SHI·MIZ.png';
+                }
+            }
+        }
+
+        // 在页面加载时初始化主题
+        document.addEventListener('DOMContentLoaded', function() {
+            initTheme();
+        });
+    </script>
+</body>
+</html>

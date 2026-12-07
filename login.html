@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健身管理系统 - 登录</title>
+    <link rel="stylesheet" href="/html/css/style.css">
+    <link rel="icon" href="/html/images/SHI·MIZ_B.png" type="image/png">
+    <style>
+        /* 登录页面专用样式 */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-direction: column;
+        }
+        
+        #particles-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        /* SHI·MIZ 滚动横幅 */
+        .shimz-banner {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 2;
+            height: 15vh;
+            min-height: 100px;
+            max-height: 150px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        
+        .shimz-scroll {
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+            animation: scrollLeft 25s linear infinite;
+        }
+        
+        .shimz-item {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+            padding: 0 8px;
+            background: linear-gradient(135deg, #ffffff, #e0e0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+        
+        @keyframes scrollLeft {
+            0% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+        .login-container {
+            position: relative;
+            z-index: 2;
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
+            animation: fadeIn 1s ease;
+            margin-top: 20px;
+        }
+        
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ffffff, #e0e0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .login-container p {
+            text-align: center;
+            color: #b0b0b0;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #d0d0d0;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            background: rgba(20, 20, 20, 0.8);
+            color: #f0f0f0;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+            background: rgba(20, 20, 20, 0.9);
+        }
+        
+        .form-group input::placeholder {
+            color: #707070;
+        }
+        
+        /* 覆盖全局表单验证样式，移除未输入时的红色边框 */
+        .login-container .form-group input:invalid,
+        .login-container .form-group input:valid {
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: none;
+        }
+        
+        .login-container .form-group input:focus:invalid,
+        .login-container .form-group input:focus:valid {
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.12));
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2), 0 5px 15px rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+            margin-top: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.08));
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15), 0 5px 15px rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #a0a0a0;
+        }
+        
+        .register-link a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .register-link a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 20px;
+            color: #FCA5A5;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 30px 24px;
+                margin: 20px;
+            }
+            
+            .login-container h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 粒子波浪效果 -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <div class="shimz-banner">
+        <div class="shimz-scroll">
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+            <div class="shimz-item">SHI·MIZ</div>
+        </div>
+    </div>
+    
+    <div class="login-container">
+        <div class="login-logo" style="text-align: center; margin-bottom: 0px;">
+            <img src="/html/images/SHI·MIZ_B.png" alt="SHI·MIZ" style="max-height: 200px; height: auto;">
+        </div>
+        <h2>健身管理系统</h2>
+        <p style="text-align: center; color: #b0b0b0; margin-bottom: 20px;">追踪你的健身旅程，实现你的目标</p>
+        
+        <!-- 登录表单 -->
+        <div id="login-form">
+            <div id="error-message" class="error-message" style="display: none;"></div>
+            
+            <div class="form-group">
+                <label for="username">用户名</label>
+                <input type="text" id="username" placeholder="你的用户名（英文或数字）" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">密码</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+            
+            <button class="btn" onclick="login()">登录</button>
+            
+            <div class="register-link">
+                还没有账号？ <a href="#" onclick="showRegisterForm()">点击注册</a>
+            </div>
+        </div>
+        
+        <!-- 注册表单 -->
+        <div id="register-form" style="display: none;">
+            <div id="register-error-message" class="error-message" style="display: none;"></div>
+            
+            <div class="form-group">
+                <label for="register-username">用户名</label>
+                <input type="text" id="register-username" placeholder="你的用户名（英文或数字）" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="register-email">邮箱</label>
+                <input type="email" id="register-email" placeholder="你的邮箱" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="register-password">密码</label>
+                <input type="password" id="register-password" placeholder="不少于6位" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="register-confirm-password">确认密码</label>
+                <input type="password" id="register-confirm-password" placeholder="请重复输入密码" required>
+            </div>
+            
+            <button class="btn" onclick="register()">注册</button>
+            <button class="btn btn-secondary" onclick="showLoginForm()">返回登录</button>
+        </div>
+    </div>
+    
+    <script>
+        const API_BASE_URL = 'http://localhost:8000/api';
+        
+        function showRegisterForm() {
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('register-form').style.display = 'block';
+        }
+        
+        function showLoginForm() {
+            document.getElementById('register-form').style.display = 'none';
+            document.getElementById('login-form').style.display = 'block';
+        }
+        
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorElement = document.getElementById('error-message');
+            
+            try {
+                errorElement.style.display = 'none';
+                
+                const response = await fetch(`${API_BASE_URL}/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ username, password }),
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error || '登录失败');
+                }
+                
+                // 清除训练状态，避免新用户看到旧用户的训练内容
+                localStorage.removeItem('trainingState');
+                
+                // 保存token和用户数据到localStorage
+                localStorage.setItem('gym_token', data.token);
+                localStorage.setItem('gym_user', JSON.stringify(data.user));
+                
+                // 重定向到主应用
+                window.location.href = '/html/index.html';
+                
+            } catch (error) {
+                errorElement.textContent = error.message;
+                errorElement.style.display = 'block';
+            }
+        }
+        
+        async function register() {
+            const username = document.getElementById('register-username').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            const errorElement = document.getElementById('register-error-message');
+            
+            try {
+                errorElement.style.display = 'none';
+                
+                // 验证密码长度
+                if (password.length < 6) {
+                    throw new Error('密码长度不得少于6位');
+                }
+                
+                // 验证密码一致性
+                if (password !== confirmPassword) {
+                    throw new Error('两次输入的密码不一致');
+                }
+                
+                const response = await fetch(`${API_BASE_URL}/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username,
+                        email,
+                        password
+                    }),
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error || '注册失败');
+                }
+                
+                // 注册成功，显示成功信息并返回登录界面
+                alert('注册成功，请登录');
+                showLoginForm();
+                
+            } catch (error) {
+                errorElement.textContent = error.message;
+                errorElement.style.display = 'block';
+            }
+        }
+        
+        // 添加Enter键事件监听器
+        document.getElementById('username').addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                login();
+            }
+        });
+        
+        document.getElementById('password').addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                login();
+            }
+        });
+        
+        document.getElementById('register-password').addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                register();
+            }
+        });
+    </script>
+    
+    <!-- 粒子波浪效果脚本 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const canvas = document.getElementById('particles-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // 设置画布尺寸
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            
+            // 粒子配置
+            const particles = [];
+            const particleCount = 450; // 增加粒子数量以模拟海浪
+            
+            // 创建粒子
+            function createParticles() {
+                particles.length = 0;
+                
+                for (let i = 0; i < particleCount; i++) {
+                    // 分层创建粒子，模拟海浪的不同层次
+                    const depth = Math.random();
+                    // 粒子主要分布在屏幕下方 (60% - 100% 高度)
+                    const yPos = canvas.height * (0.6 + depth * 0.4);
+                    
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: yPos,
+                        size: Math.random() * 1.2 + 0.2,
+                        baseX: Math.random() * canvas.width,
+                        baseY: yPos,
+                        depth: depth, // 深度，用于控制波浪速度和振幅
+                        offset: Math.random() * Math.PI * 2,
+                        opacity: Math.random() * 0.8 + 0.2, // 增加亮度
+                        color: `rgba(255, 255, 255, ${Math.random() * 0.8 + 0.3})`
+                    });
+                }
+            }
+            
+            // 绘制粒子
+            function drawParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                const time = Date.now() * 0.001;
+                
+                particles.forEach(particle => {
+                    // 海浪效果：基于深度的波浪运动
+                    const depthFactor = 1 - particle.depth;
+                    
+                    // 波浪速度：深层波浪速度慢，表层波浪速度快
+                    const waveSpeed = 0.3 + depthFactor * 0.6;
+                    
+                    // 波浪振幅：深层波浪振幅小，表层波浪振幅大（增加振幅使起伏更明显）
+                    const waveAmplitudeX = 15 + depthFactor * 30;
+                    const waveAmplitudeY = 15 + depthFactor * 25;
+                    
+                    // 波浪频率：深层波浪频率低，表层波浪频率高
+                    const waveFrequencyX = 0.02 + depthFactor * 0.015;
+                    const waveFrequencyY = 0.03 + depthFactor * 0.02;
+                    
+                    // 横向移动：模拟海浪的流动感
+                    const horizontalMove = time * 60 * (0.5 + depthFactor * 0.5);
+                    
+                    // 波浪运动计算
+                    const waveX = Math.sin(time * waveSpeed + particle.baseX * waveFrequencyX + particle.offset) * waveAmplitudeX;
+                    const waveY = Math.sin(time * waveSpeed * 0.8 + particle.baseX * waveFrequencyY + particle.offset * 1.2) * waveAmplitudeY;
+                    
+                    // 计算最终位置
+                    const finalX = (particle.baseX + horizontalMove) % (canvas.width + 150) - 75;
+                    const finalY = particle.baseY + waveY;
+                    
+                    // 绘制粒子
+                    ctx.beginPath();
+                    ctx.arc(finalX, finalY, particle.size, 0, Math.PI * 2);
+                    ctx.fillStyle = particle.color;
+                    ctx.fill();
+                });
+                
+                requestAnimationFrame(drawParticles);
+            }
+            
+            // 初始化
+            createParticles();
+            drawParticles();
+        });
+        
+        // 为SHI·MIZ文本项设置随机透明度
+        document.addEventListener('DOMContentLoaded', function() {
+            const shimzItems = document.querySelectorAll('.shimz-item');
+            shimzItems.forEach(item => {
+                const randomOpacity = (Math.random() * 0.6) + 0.3; // 0.3 到 0.9 之间的随机透明度
+                item.style.opacity = randomOpacity;
+            });
+        });
+    </script>
+</body>
+</html>
