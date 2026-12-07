@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健身管理系统 - 个人设置</title>
+    <link rel="stylesheet" href="/html/css/style.css">
+    <link rel="icon" href="/html/images/SHI·MIZ_B.png" type="image/png">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏导航 -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <a href="dashboard.html" class="logo-link">
+                        <img id="logo-image" src="/html/images/SHI·MIZ.png" alt="SHI·MIZ" style="max-width: 100%; height: auto; border-radius: 4px;">
+                    </a>
+                </div>
+                <h1>健身管理系统</h1>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-home"></i> 仪表盘
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="trainings.html" class="nav-link">
+                        <i class="fas fa-calendar-alt"></i> 训练管理
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="create-workout.html" class="nav-link">
+                        <i class="fas fa-plus-circle"></i> 创建训练
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="exercises.html" class="nav-link">
+                        <i class="fas fa-list"></i> 动作库
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="body-metrics.html" class="nav-link">
+                        <i class="fas fa-weight"></i> 身体指标
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="analytics.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i> 数据分析
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link active">
+                        <i class="fas fa-user"></i> 个人设置
+                    </a>
+                </li>
+            </ul>
+            <!-- 深色模式切换按钮 -->
+            <div class="sidebar-footer">
+                <button class="btn btn-sm" id="theme-toggle" onclick="toggleDarkMode()">
+                    <i class="fas fa-moon"></i> 深色模式
+                </button>
+            </div>
+        </nav>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 页面头部 -->
+            <header class="header">
+                <h2 id="page-title">个人设置</h2>
+                <div id="user-info" class="user-info">
+                    <!-- 用户信息将由JavaScript填充 -->
+                </div>
+            </header>
+
+            <!-- 个人设置区域 -->
+            <section id="profile-section" class="content-section">
+                <h3>个人设置</h3>
+                <div class="form-container">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="profile-username">用户名</label>
+                            <input type="text" id="profile-username" placeholder="你的用户名" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-email">邮箱</label>
+                            <input type="email" id="profile-email" placeholder="你的邮箱" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="profile-age">年龄</label>
+                            <input type="number" id="profile-age" placeholder="25">
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-gender">性别</label>
+                            <select id="profile-gender">
+                                <option value="male">男</option>
+                                <option value="female">女</option>
+                                <option value="other">其他</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-secondary" onclick="window.location.href = 'dashboard.html'">取消</button>
+                        <button class="btn" onclick="updateProfile()">保存更改</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="/html/js/app.js"></script>
+    
+    <script>
+        // 确保API对象可用后再执行
+        function ensureAPIReady() {
+            if (typeof API === 'undefined') {
+                // 如果API对象还未定义，等待100毫秒后重试
+                setTimeout(ensureAPIReady, 100);
+            } else {
+                // 确保DOM完全加载后再执行
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', initPage);
+                } else {
+                    initPage();
+                }
+            }
+        }
+        
+        // 初始化页面函数
+        function initPage() {
+            // 检查用户是否已认证
+            if (!Auth.isAuthenticated()) {
+                window.location.href = '/html/login.html';
+                return;
+            }
+            
+            // 加载用户设置
+            loadUserSettings();
+        }
+        
+        // 加载用户设置
+        async function loadUserSettings() {
+            try {
+                // 从API获取用户资料
+                const response = await API.getProfile();
+                const user = response.user;
+                
+                // 填充表单数据
+                document.getElementById('profile-username').value = user.username || '';
+                document.getElementById('profile-email').value = user.email || '';
+                document.getElementById('profile-age').value = user.profile.age || '';
+                document.getElementById('profile-gender').value = user.profile.gender || 'male';
+            } catch (error) {
+                console.error('加载用户设置失败:', error);
+                alert('加载用户设置失败: ' + error.message);
+            }
+        }
+        
+        // 更新个人资料函数
+        async function updateProfile() {
+            // 收集表单数据（不包含用户名和邮箱，因为它们是只读的）
+            const age = parseInt(document.getElementById('profile-age').value) || 0;
+            
+            // 验证数值不能为负值
+            if (age < 0) {
+                alert('年龄不能为负值');
+                return;
+            }
+            
+            const profileData = {
+                profile: {
+                    age: age,
+                    gender: document.getElementById('profile-gender').value
+                }
+            };
+            
+            try {
+                // 调用API更新个人资料
+                await API.updateProfile(profileData);
+                
+                // 显示成功信息
+                alert('个人资料已成功更新！');
+                
+                // 更新本地存储的用户信息
+                const updatedUser = await API.getProfile();
+                Auth.setUser(updatedUser.user);
+                UI.updateUserInfo();
+            } catch (error) {
+                console.error('更新个人资料失败:', error);
+                alert('更新个人资料失败: ' + error.message);
+            }
+        }
+        
+        // 启动检查API是否就绪
+        ensureAPIReady();
+    </script>
+    
+    <script>
+        // 深色模式切换功能
+        function toggleDarkMode() {
+            const body = document.body;
+            const themeToggle = document.getElementById('theme-toggle');
+            const logoImage = document.getElementById('logo-image');
+            
+            // 切换深色模式类
+            body.classList.toggle('dark-mode');
+            
+            // 更新按钮文本和图标
+            if (body.classList.contains('dark-mode')) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i> 浅色模式';
+                // 切换到深色模式LOGO
+                if (logoImage) {
+                    logoImage.src = '/html/images/SHI·MIZ_B.png';
+                }
+                // 保存到本地存储
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i> 深色模式';
+                // 切换到浅色模式LOGO
+                if (logoImage) {
+                    logoImage.src = '/html/images/SHI·MIZ.png';
+                }
+                // 保存到本地存储
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // 初始化主题
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const body = document.body;
+            const themeToggle = document.getElementById('theme-toggle');
+            const logoImage = document.getElementById('logo-image');
+            
+            if (savedTheme === 'dark') {
+                body.classList.add('dark-mode');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i> 浅色模式';
+                // 显示深色模式LOGO
+                if (logoImage) {
+                    logoImage.src = '/html/images/SHI·MIZ_B.png';
+                }
+            } else {
+                body.classList.remove('dark-mode');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i> 深色模式';
+                // 显示浅色模式LOGO
+                if (logoImage) {
+                    logoImage.src = '/html/images/SHI·MIZ.png';
+                }
+            }
+        }
+
+        // 在页面加载时初始化主题
+        document.addEventListener('DOMContentLoaded', function() {
+            initTheme();
+        });
+    </script>
+</body>
+</html>

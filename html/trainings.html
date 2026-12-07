@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健身管理系统 - 训练管理</title>
+    <link rel="stylesheet" href="/html/css/style.css">
+    <link rel="icon" href="/html/images/SHI·MIZ_B.png" type="image/png">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏导航 -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <a href="dashboard.html" class="logo-link">
+                        <img id="logo-image" src="/html/images/SHI·MIZ.png" alt="SHI·MIZ" style="max-width: 100%; height: auto; border-radius: 4px;">
+                    </a>
+                </div>
+                <h1>健身管理系统</h1>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-home"></i> 仪表盘
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="trainings.html" class="nav-link active">
+                        <i class="fas fa-calendar-alt"></i> 训练管理
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="create-workout.html" class="nav-link">
+                        <i class="fas fa-plus-circle"></i> 创建训练
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="exercises.html" class="nav-link">
+                        <i class="fas fa-list"></i> 动作库
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="body-metrics.html" class="nav-link">
+                        <i class="fas fa-weight"></i> 身体指标
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="analytics.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i> 数据分析
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">
+                        <i class="fas fa-user"></i> 个人设置
+                    </a>
+                </li>
+            </ul>
+            <!-- 深色模式切换按钮 -->
+            <div class="sidebar-footer">
+                <button class="btn btn-sm" id="theme-toggle" onclick="toggleDarkMode()">
+                    <i class="fas fa-moon"></i> 深色模式
+                </button>
+            </div>
+        </nav>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 页面头部 -->
+            <header class="header">
+                <h2 id="page-title">训练管理</h2>
+                <div id="user-info" class="user-info">
+                    <!-- 用户信息将由JavaScript填充 -->
+                </div>
+            </header>
+
+            <!-- 训练管理区域 -->
+            <section id="trainings-section" class="content-section">
+                <!-- 标签页导航 -->
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('plans')">训练计划</button>
+                    <button class="tab" onclick="showTab('workout-templates')">训练模板</button>
+    
+                    <button class="tab" onclick="showTab('workout-history')">训练历史</button>
+                </div>
+
+                <!-- 标签页内容 -->
+                <div id="tabs-content">
+                    <!-- 训练计划标签 -->
+                    <div id="plans-tab" class="tab-content active">
+                        <!-- 今日状态卡片 -->
+                        <div class="status-card">
+                            <h3>今日训练状态</h3>
+                            <div id="today-status" class="today-status-content">
+                                <div class="loading">加载中...</div>
+                            </div>
+                        </div>
+
+                        <!-- 计划概览 -->
+                        <div class="plans-grid">
+                            <!-- 主要计划卡片 -->
+                            <div class="plan-card main-plan-card">
+                                <div class="card-header">
+                                    <h3>主要计划</h3>
+                                    <div class="card-actions" id="main-plan-actions">
+                                        <button class="btn btn-sm" onclick="showMainPlanForm()">创建/修改</button>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteMainPlan()" id="delete-main-plan" style="display: none;">删除</button>
+                                    </div>
+                                </div>
+                                <div id="main-plan-content" class="plan-content">
+                                    <div class="empty-state">
+                                        <h3>还没有主要计划</h3>
+                                        <p>创建一个主要计划来设定你的健身目标！</p>
+                                        <button class="btn" onclick="showMainPlanForm()">创建主要计划</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 具体计划卡片 -->
+                            <div class="plan-card specific-plan-card">
+                                <div class="card-header">
+                                    <h3>具体计划</h3>
+                                    <div class="card-actions">
+                                        <button class="btn btn-sm" onclick="showSpecificPlanForm()" id="edit-specific-plan" style="display: none;">调整当前计划</button>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteSpecificPlan()" id="delete-specific-plan" style="display: none;">删除</button>
+                                    </div>
+                                </div>
+                                <div id="specific-plan-content" class="plan-content">
+                                    <div class="empty-state">
+                                        <h3>还没有具体计划</h3>
+                                        <p>创建一个具体计划来安排你的训练循环！</p>
+                                        <button class="btn" onclick="showSpecificPlanForm()">创建具体计划</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 主要计划表单模态框 -->
+                        <div id="main-plan-modal" class="modal">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h2 id="main-plan-modal-title">创建主要计划</h2>
+                                    <button class="close-btn" onclick="hideMainPlanForm()">&times;</button>
+                                </div>
+                                <form id="main-plan-form">
+                                    <div class="form-group">
+                                        <label for="main-plan-name">计划名称</label>
+                                        <input type="text" id="main-plan-name" name="name" placeholder="未命名计划">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="main-plan-type">计划类型</label>
+                                        <select id="main-plan-type" name="type" required>
+                                            <option value="muscle_gain">增肌</option>
+                                            <option value="fat_loss">减脂</option>
+                                            <option value="health">保持健康</option>
+                                            <option value="strength">提升力量</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="main-plan-end-date">结束日期</label>
+                                            <input type="date" id="main-plan-end-date" name="end_date" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="main-plan-weight">体重 (kg)</label>
+                                            <input type="number" id="main-plan-weight" name="current_weight" step="0.1" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="main-plan-target-change">目标体重变化 (kg)</label>
+                                            <input type="number" id="main-plan-target-change" name="target_weight_change" step="0.1" required>
+                                            <small>增肌为正，减脂为负</small>
+                                        </div>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-secondary" onclick="hideMainPlanForm()">取消</button>
+                                        <button type="submit" class="btn btn-primary">保存</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- 更新当前状态表单模态框 -->
+                        <div id="update-status-modal" class="modal">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h2>更新当前状态</h2>
+                                    <button class="close-btn" onclick="hideUpdateStatusForm()">&times;</button>
+                                </div>
+                                <form id="update-status-form">
+                                    <div class="form-group">
+                                        <label for="update-current-weight">当前体重 (kg)</label>
+                                        <input type="number" id="update-current-weight" name="current_weight" step="0.1" required>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-secondary" onclick="hideUpdateStatusForm()">取消</button>
+                                        <button type="submit" class="btn btn-primary">保存</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- 调整计划目标表单模态框 -->
+                        <div id="adjust-plan-modal" class="modal">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h2>调整计划目标</h2>
+                                    <button class="close-btn" onclick="hideAdjustPlanForm()">&times;</button>
+                                </div>
+                                <form id="adjust-plan-form">
+                                    <div class="form-group">
+                                        <label for="adjust-end-date">结束日期</label>
+                                        <input type="date" id="adjust-end-date" name="end_date" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="adjust-target-change">目标体重变化 (kg)</label>
+                                        <input type="number" id="adjust-target-change" name="target_weight_change" step="0.1" required>
+                                        <small>增肌为正，减脂为负</small>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-secondary" onclick="hideAdjustPlanForm()">取消</button>
+                                        <button type="submit" class="btn btn-primary">保存</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- 具体计划表单模态框 -->
+                        <div id="specific-plan-modal" class="modal">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h2 id="specific-plan-modal-title">创建具体计划</h2>
+                                    <button class="close-btn" onclick="hideSpecificPlanForm()">&times;</button>
+                                </div>
+                                <form id="specific-plan-form">
+                                    <div class="form-group">
+                                        <label for="specific-plan-name">计划名称</label>
+                                        <input type="text" id="specific-plan-name" name="name" placeholder="未命名计划">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="specific-plan-description">描述</label>
+                                        <textarea id="specific-plan-description" name="description" placeholder="可选：描述你的训练计划"></textarea>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="specific-plan-cycle-days">循环天数</label>
+                                            <input type="number" id="specific-plan-cycle-days" name="cycle_days" min="1" max="14" required>
+                                            <small>整个训练循环的总天数</small>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label style="font-weight: 500; color: #555; margin-bottom: 15px; display: block;">循环天设置</label>
+                                        <div id="cycle-days-container" style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px; padding: 20px; background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 10px;">
+                                            <!-- 动态生成的循环天选择框将在这里显示 -->
+                                        </div>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-secondary" onclick="hideSpecificPlanForm()">取消</button>
+                                        <button type="submit" class="btn btn-primary">保存</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <div id="plans-section">
+                            <!-- 训练计划内容将由JavaScript填充 -->
+                        </div>
+                    </div>
+
+                    <!-- 训练模板标签 -->
+                    <div id="workout-templates-tab" class="tab-content">
+                        <div class="section-header">
+                            <h3>训练模板管理</h3>
+                            <button class="btn" onclick="showCreateWorkoutTemplateForm()">创建训练模板</button>
+                        </div>
+                        
+                        <!-- 创建训练模板表单 -->
+                        <div id="create-workout-template-form" class="form-container" style="display: none;">
+                            <h4>创建新训练模板</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="template-name">模板名称</label>
+                                    <input type="text" id="template-name" placeholder="例如：胸肌与三头肌训练">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="template-description">描述</label>
+                                <textarea id="template-description" rows="5" placeholder="描述这个训练模板..." style="width: 100%; min-width: 500px; max-width: 100%;"></textarea>
+                            </div>
+                            
+                            <!-- 模板动作列表 -->
+                            <div class="form-group">
+                                <label for="template-exercises">模板动作</label>
+                                <div id="template-exercises-list">
+                                    <!-- 动作列表将由JavaScript动态生成 -->
+                                </div>
+                                <button class="btn btn-sm" onclick="addTemplateExercise()">添加动作</button>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button class="btn btn-secondary" onclick="hideCreateWorkoutTemplateForm()">取消</button>
+                                <button class="btn" onclick="saveWorkoutTemplate()">保存模板</button>
+                            </div>
+                        </div>
+                        
+                        <!-- 训练模板列表 -->
+                        <div id="workout-templates-list">
+                            <!-- 训练模板列表将由JavaScript填充 -->
+                        </div>
+                    </div>
+
+
+
+                    <!-- 训练历史标签 -->
+                    <div id="workout-history-tab" class="tab-content">
+                        <h3>训练历史</h3>
+                        
+                        <!-- 训练历史筛选功能 -->
+                        <div class="filter-section" style="margin-bottom: 20px; display: flex; align-items: center; gap: 15px;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <label for="start-date">开始日期:</label>
+                                <input type="date" id="start-date">
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <label for="end-date">结束日期:</label>
+                                <input type="date" id="end-date">
+                            </div>
+                            <button class="btn" onclick="filterWorkouts()">筛选</button>
+                            <button class="btn btn-secondary" onclick="resetFilters()">重置</button>
+                        </div>
+                        
+                        <!-- 训练统计信息 -->
+                        <div class="stats-grid" style="margin-bottom: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                            <div class="stat-card">
+                                <h4>总训练次数</h4>
+                                <div class="stat-value" id="total-workouts">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h4>总训练时长</h4>
+                                <div class="stat-value" id="total-duration">0分钟</div>
+                            </div>
+                            <div class="stat-card">
+                                <h4>平均评分</h4>
+                                <div class="stat-value" id="avg-rating">0.0</div>
+                            </div>
+                            <div class="stat-card">
+                                <h4>最近训练</h4>
+                                <div class="stat-value" id="last-workout">无</div>
+                            </div>
+                        </div>
+                        
+                        <!-- 训练历史内容将由JavaScript填充 -->
+                        <div id="workouts-section"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="/html/js/app.js"></script>
+    
+    <script>
+        // 确保DOM完全加载后再执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化页面
+            initPage();
+        });
+        
+        // 初始化页面函数
+        function initPage() {
+            // 检查用户是否已认证
+            if (!Auth.isAuthenticated()) {
+                window.location.href = '/html/login.html';
+                return;
+            }
+            
+            // 加载用户信息
+            loadUserProfile();
+            
+            // 设置默认结束日期为30天后
+            const today = new Date();
+            const defaultEndDate = new Date(today.getTime() + 30 * 24 * 60 * 60 * 1000);
+            const formattedDate = defaultEndDate.toISOString().split('T')[0];
+            const endDateInput = document.getElementById('main-plan-end-date');
+            if (endDateInput) {
+                endDateInput.value = formattedDate;
+            }
+            
+            // 加载默认标签页内容
+            loadPlans();
+        }
+
+        // 显示指定标签页
+        function showTab(tabName) {
+            // 隐藏所有标签页内容
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // 移除所有标签的active类
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // 显示选中的标签页内容
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // 高亮选中的标签
+            event.target.classList.add('active');
+            
+            // 加载对应标签页的数据
+            if (tabName === 'plans') {
+                loadPlans();
+            } else if (tabName === 'workout-templates') {
+                loadWorkoutTemplatesData();
+            } else if (tabName === 'workout-history') {
+                loadWorkouts();
+            }
+        }
+
+
+
+        // 显示创建训练模板表单
+        function showCreateWorkoutTemplateForm() {
+            document.getElementById('create-workout-template-form').style.display = 'block';
+        }
+        
+        // 隐藏创建训练模板表单
+        function hideCreateWorkoutTemplateForm() {
+            const form = document.getElementById('create-workout-template-form');
+            form.style.display = 'none';
+            // 重置表单
+            form.dataset.templateId = ''; // 清除模板ID，确保下次打开是创建模式
+            document.getElementById('template-name').value = '';
+            document.getElementById('template-description').value = '';
+            document.getElementById('template-exercises-list').innerHTML = '';
+        }
+        
+        // 添加模板动作
+        function addTemplateExercise() {
+            // 创建动作选择模态框
+            const modal = document.createElement('div');
+            modal.className = 'modal show';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>选择动作</h3>
+                        <button class="close-btn" onclick="this.closest('.modal').remove()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="search-bar" style="margin-bottom: 15px;">
+                            <input type="text" id="exercise-search-modal" placeholder="搜索动作..." oninput="searchExercisesModal()">
+                            <button class="btn btn-sm" onclick="searchExercisesModal()">搜索</button>
+                        </div>
+                        <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+                            <div style="flex: 1;">
+                                <label for="category-filter" style="display: block; margin-bottom: 5px;">分类:</label>
+                                <select id="category-filter" class="form-control" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                                    <option value="">全部</option>
+                                    <option value="胸部">胸部</option>
+                                    <option value="背部">背部</option>
+                                    <option value="腿部">腿部</option>
+                                    <option value="肩部">肩部</option>
+                                    <option value="手臂">手臂</option>
+                                    <option value="核心">核心</option>
+                                    <option value="有氧">有氧</option>
+                                </select>
+                            </div>
+                            <div style="flex: 1;">
+                                <label for="difficulty-filter" style="display: block; margin-bottom: 5px;">难度:</label>
+                                <select id="difficulty-filter" class="form-control" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                                    <option value="">全部</option>
+                                    <option value="初级">初级</option>
+                                    <option value="中级">中级</option>
+                                    <option value="高级">高级</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="exercises-list-modal" class="exercises-grid" style="margin-top: 20px;">
+                            <!-- 动作列表将由JavaScript填充 -->
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" onclick="this.closest('.modal').remove()">取消</button>
+                    </div>
+                </div>
+            `;
+            
+            // 将模态框添加到页面
+            document.body.appendChild(modal);
+            
+            // 添加筛选事件监听
+            document.getElementById('category-filter').addEventListener('change', searchExercisesModal);
+            document.getElementById('difficulty-filter').addEventListener('change', searchExercisesModal);
+            
+            // 加载动作列表
+            loadExercisesModal();
+        }
+        
+        // 加载动作列表到模态框
+        async function loadExercisesModal() {
+            try {
+                const response = await API.getExercises();
+                const exercises = response.exercises || [];
+                
+                const exercisesList = document.getElementById('exercises-list-modal');
+                exercisesList.innerHTML = '';
+                
+                if (exercises.length === 0) {
+                    exercisesList.innerHTML = '<div class="empty-state"><h3>没有找到动作</h3><p>请尝试调整搜索条件。</p></div>';
+                    return;
+                }
+                
+                // 英文到中文的映射（用于显示）
+                const categoryDisplayMap = {
+                    'chest': '胸部',
+                    'back': '背部',
+                    'legs': '腿部',
+                    'shoulders': '肩部',
+                    'arms': '手臂',
+                    'core': '核心',
+                    'cardio': '有氧'
+                };
+                
+                const difficultyDisplayMap = {
+                    'beginner': '初级',
+                    'intermediate': '中级',
+                    'advanced': '高级'
+                };
+                
+                exercises.forEach(exercise => {
+                    const exerciseCard = document.createElement('div');
+                    exerciseCard.className = 'exercise-card';
+                    exerciseCard.innerHTML = `
+                        <div class="exercise-header">
+                            <h4>${exercise.name}</h4>
+                            <span class="exercise-badge ${exercise.difficulty.toLowerCase()}">${difficultyDisplayMap[exercise.difficulty] || exercise.difficulty}</span>
+                        </div>
+                        <p class="exercise-description">${exercise.description || '无描述'}</p>
+                        <div class="exercise-meta">
+                            <span class="meta-item category">
+                                <i class="fas fa-tag"></i> ${categoryDisplayMap[exercise.category] || exercise.category}
+                            </span>
+                            <span class="meta-item muscle-group">
+                                <i class="fas fa-muscle"></i> ${exercise.muscle_group}
+                            </span>
+                        </div>
+                        <div class="exercise-actions">
+                            <button class="btn btn-sm" onclick="addExerciseToTemplate(${exercise.id}, '${exercise.name}')">添加到模板</button>
+                        </div>
+                    `;
+                    exercisesList.appendChild(exerciseCard);
+                });
+            } catch (error) {
+                console.error('加载动作失败:', error);
+                document.getElementById('exercises-list-modal').innerHTML = '<div class="empty-state"><h3>加载动作失败</h3><p>请稍后再试。</p></div>';
+            }
+        }
+        
+        // 搜索动作模态框
+        async function searchExercisesModal() {
+            try {
+                const searchTerm = document.getElementById('exercise-search-modal').value.toLowerCase();
+                const categoryFilter = document.getElementById('category-filter').value;
+                const difficultyFilter = document.getElementById('difficulty-filter').value;
+                
+                // 中文到英文的映射
+                const categoryMap = {
+                    '胸部': 'chest',
+                    '背部': 'back',
+                    '腿部': 'legs',
+                    '肩部': 'shoulders',
+                    '手臂': 'arms',
+                    '核心': 'core',
+                    '有氧': 'cardio'
+                };
+                
+                const difficultyMap = {
+                    '初级': 'beginner',
+                    '中级': 'intermediate',
+                    '高级': 'advanced'
+                };
+                
+                // 英文到中文的映射（用于显示）
+                const categoryDisplayMap = {
+                    'chest': '胸部',
+                    'back': '背部',
+                    'legs': '腿部',
+                    'shoulders': '肩部',
+                    'arms': '手臂',
+                    'core': '核心',
+                    'cardio': '有氧'
+                };
+                
+                const difficultyDisplayMap = {
+                    'beginner': '初级',
+                    'intermediate': '中级',
+                    'advanced': '高级'
+                };
+                
+                const response = await API.getExercises();
+                const exercises = response.exercises || [];
+                
+                // 过滤动作
+                const filteredExercises = exercises.filter(exercise => {
+                    const matchesSearch = exercise.name.toLowerCase().includes(searchTerm) || 
+                        exercise.description.toLowerCase().includes(searchTerm) ||
+                        exercise.muscle_group.toLowerCase().includes(searchTerm);
+                    const matchesCategory = !categoryFilter || exercise.category === categoryMap[categoryFilter];
+                    const matchesDifficulty = !difficultyFilter || exercise.difficulty === difficultyMap[difficultyFilter];
+                    
+                    return matchesSearch && matchesCategory && matchesDifficulty;
+                });
+                
+                const exercisesList = document.getElementById('exercises-list-modal');
+                exercisesList.innerHTML = '';
+                
+                if (filteredExercises.length === 0) {
+                    exercisesList.innerHTML = '<div class="empty-state"><h3>没有找到匹配的动作</h3><p>请尝试调整搜索条件。</p></div>';
+                    return;
+                }
+                
+                // 渲染过滤后的动作
+                filteredExercises.forEach(exercise => {
+                    const exerciseCard = document.createElement('div');
+                    exerciseCard.className = 'exercise-card';
+                    exerciseCard.innerHTML = `
+                        <div class="exercise-header">
+                            <h4>${exercise.name}</h4>
+                            <span class="exercise-badge ${exercise.difficulty.toLowerCase()}">${difficultyDisplayMap[exercise.difficulty] || exercise.difficulty}</span>
+                        </div>
+                        <p class="exercise-description">${exercise.description || '无描述'}</p>
+                        <div class="exercise-meta">
+                            <span class="meta-item category">
+                                <i class="fas fa-tag"></i> ${categoryDisplayMap[exercise.category] || exercise.category}
+                            </span>
+                            <span class="meta-item muscle-group">
+                                <i class="fas fa-muscle"></i> ${exercise.muscle_group}
+                            </span>
+                        </div>
+                        <div class="exercise-actions">
+                            <button class="btn btn-sm" onclick="addExerciseToTemplate(${exercise.id}, '${exercise.name}')">添加到模板</button>
+                        </div>
+                    `;
+                    exercisesList.appendChild(exerciseCard);
+                });
+            } catch (error) {
+                console.error('搜索动作失败:', error);
+                alert('搜索动作失败，请稍后再试。');
+            }
+        }
+        
+        // 将动作添加到模板
+        function addExerciseToTemplate(exerciseId, exerciseName) {
+            // 关闭模态框
+            const modal = document.querySelector('.modal');
+            if (modal) {
+                modal.remove();
+            }
+            
+            // 创建动作项
+            const exerciseItem = document.createElement('div');
+            exerciseItem.className = 'exercise-item';
+            exerciseItem.dataset.exerciseId = exerciseId;
+            exerciseItem.innerHTML = `
+                <div class="exercise-item-info" style="display: flex; flex-direction: column; gap: 8px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div class="exercise-item-name">${exerciseName}</div>
+                        <button class="btn btn-xs btn-danger" onclick="removeTemplateExercise(this)" style="width: 60px; height: 25px; padding: 0; font-size: 12px; display: flex; align-items: center; justify-content: center;">删除</button>
+                    </div>
+                    <div class="exercise-sets-container">
+                        <!-- 第一组 -->
+                        <div class="exercise-set" data-set-index="0">
+                            <div class="exercise-set-meta" style="display: flex; align-items: center; gap: 8px;">
+                                <span>组 ${1}: </span>
+                                <span>重量: </span>
+                                <input type="number" class="exercise-item-weight" placeholder="0" style="width: 100px; margin-right: 10px;">
+                                <span>次数: </span>
+                                <input type="number" class="exercise-item-reps" placeholder="0" style="width: 100px; margin-right: 10px;">
+                                <span>休息: </span>
+                                <input type="number" class="exercise-item-rest" placeholder="60" style="width: 100px; margin-right: 10px;">
+                                <span>秒</span>
+                                <div class="exercise-set-actions" style="display: flex; gap: 5px;">
+                                    <button class="btn btn-xs btn-primary set-add-btn" onclick="addSetToExercise(this)" style="width: 50px; height: 25px; padding: 0; display: flex; align-items: center; justify-content: center;">+</button>
+                                    <button class="btn btn-xs btn-danger set-remove-btn" onclick="removeSetFromExercise(this)" style="width: 50px; height: 25px; padding: 0; display: flex; align-items: center; justify-content: center;">-</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // 添加到模板动作列表
+            const templateExercisesList = document.getElementById('template-exercises-list');
+            templateExercisesList.appendChild(exerciseItem);
+        }
+        
+        // 从模板中移除动作
+        function removeTemplateExercise(button) {
+            button.closest('.exercise-item').remove();
+        }
+
+        // 向动作添加一组
+        function addSetToExercise(button) {
+            const setElement = button.closest('.exercise-set');
+            const setsContainer = setElement.closest('.exercise-sets-container');
+            const exerciseItem = setsContainer.closest('.exercise-item');
+            const currentSets = setsContainer.querySelectorAll('.exercise-set');
+            const newSetIndex = currentSets.length;
+
+            // 获取当前组的值作为默认值
+            const currentSet = button.closest('.exercise-set');
+            const currentWeight = currentSet.querySelector('.exercise-item-weight').value;
+            const currentReps = currentSet.querySelector('.exercise-item-reps').value;
+            const currentRest = currentSet.querySelector('.exercise-item-rest').value;
+
+            // 创建新组
+            const newSet = document.createElement('div');
+            newSet.className = 'exercise-set';
+            newSet.dataset.setIndex = newSetIndex;
+            newSet.innerHTML = `
+                <div class="exercise-set-meta" style="display: flex; align-items: center; gap: 8px;">
+                    <span>组 ${newSetIndex + 1}: </span>
+                    <span>重量: </span>
+                    <input type="number" class="exercise-item-weight" placeholder="0" style="width: 100px; margin-right: 10px;" value="${currentWeight || 0}">
+                    <span>次数: </span>
+                    <input type="number" class="exercise-item-reps" placeholder="0" style="width: 100px; margin-right: 10px;" value="${currentReps || 0}">
+                    <span>休息: </span>
+                    <input type="number" class="exercise-item-rest" placeholder="60" style="width: 100px; margin-right: 10px;" value="${currentRest || 60}">
+                    <span>秒</span>
+                    <div class="exercise-set-actions" style="display: flex; gap: 5px;">
+                        <button class="btn btn-xs btn-primary set-add-btn" onclick="addSetToExercise(this)" style="width: 50px; height: 25px; padding: 0; display: flex; align-items: center; justify-content: center;">+</button>
+                        <button class="btn btn-xs btn-danger set-remove-btn" onclick="removeSetFromExercise(this)" style="width: 50px; height: 25px; padding: 0; display: flex; align-items: center; justify-content: center;">-</button>
+                    </div>
+                </div>
+            `;
+
+            // 添加新组到容器
+            setsContainer.appendChild(newSet);
+        }
+
+        // 从动作移除一组
+        function removeSetFromExercise(button) {
+            const setElement = button.closest('.exercise-set');
+            const setsContainer = setElement.closest('.exercise-sets-container');
+            const currentSets = setsContainer.querySelectorAll('.exercise-set');
+
+            // 至少保留一组
+            if (currentSets.length <= 1) {
+                alert('至少需要保留一组');
+                return;
+            }
+
+            // 删除当前组
+            setElement.remove();
+
+            // 更新剩余组的索引和组号
+            const updatedSets = setsContainer.querySelectorAll('.exercise-set');
+            updatedSets.forEach((set, index) => {
+                set.dataset.setIndex = index;
+                // 更新组号文本
+                const setMeta = set.querySelector('.exercise-set-meta');
+                const setNumberSpan = setMeta.querySelector('span:first-child');
+                setNumberSpan.textContent = `组 ${index + 1}: `;
+            });
+        }
+        
+        // 保存训练模板
+        async function saveWorkoutTemplate() {
+            try {
+                // 获取表单数据
+                const templateName = document.getElementById('template-name').value;
+                const templateDescription = document.getElementById('template-description').value;
+                
+                // 验证表单数据
+                if (!templateName) {
+                    alert('请输入模板名称');
+                    return;
+                }
+                
+                // 获取模板动作列表
+                const templateExercises = [];
+                const exerciseItems = document.querySelectorAll('.exercise-item');
+                exerciseItems.forEach(item => {
+                    const exerciseId = parseInt(item.dataset.exerciseId);
+                    const exerciseName = item.querySelector('.exercise-item-name').textContent;
+                    const sets = item.querySelectorAll('.exercise-set');
+                    
+                    sets.forEach((set, setIndex) => {
+                        const weight = parseFloat(set.querySelector('.exercise-item-weight').value) || 0;
+                        const targetReps = parseInt(set.querySelector('.exercise-item-reps').value) || 0;
+                        const restTime = parseInt(set.querySelector('.exercise-item-rest').value) || 60;
+                        
+                        templateExercises.push({
+                            exercise_id: exerciseId,
+                            exercise_name: exerciseName,
+                            weight: weight,
+                            set_number: 1, // 每组代表一个独立的组
+                            target_reps: targetReps,
+                            rest_time: restTime
+                        });
+                    });
+                });
+                
+                // 创建模板数据
+                const templateData = {
+                    name: templateName,
+                    description: templateDescription,
+                    details: templateExercises
+                };
+                
+                // 检查是否是编辑模式
+                const form = document.getElementById('create-workout-template-form');
+                const templateId = form.dataset.templateId;
+                
+                // 调用API保存或更新模板
+                let response;
+                if (templateId) {
+                    // 更新现有模板
+                    response = await API.updateWorkoutTemplate(parseInt(templateId), templateData);
+                    alert('训练模板已成功更新！');
+                } else {
+                    // 创建新模板
+                    response = await API.createWorkoutTemplate(templateData);
+                    alert('训练模板已成功保存！');
+                }
+                
+                hideCreateWorkoutTemplateForm();
+                loadWorkoutTemplatesData();
+            } catch (error) {
+                console.error('保存训练模板失败:', error);
+                alert('保存训练模板失败，请稍后再试。');
+            }
+        }
+        
+        // 加载训练模板数据
+        async function loadWorkoutTemplatesData() {
+            try {
+                // 调用API获取训练模板
+                const response = await API.getWorkoutTemplates();
+                const templates = response.templates || [];
+                
+                const workoutTemplatesList = document.getElementById('workout-templates-list');
+                
+                if (templates.length === 0) {
+                    workoutTemplatesList.innerHTML = '<div class="empty-state"><h3>还没有训练模板</h3><p>创建一个模板来快速开始你的训练！</p></div>';
+                    return;
+                }
+                
+                // 渲染模板列表
+                workoutTemplatesList.innerHTML = `
+                    <div class="workout-templates-grid">
+                        ${templates.map(template => {
+                            // 解析模板详情JSON字符串
+                            let details = [];
+                            try {
+                                details = JSON.parse(template.details || '[]');
+                            } catch (e) {
+                                details = [];
+                            }
+                            
+                            // 计算动作数量（按exercise_id分组）
+                            const exerciseIds = [...new Set(details.map(detail => detail.exercise_id))];
+                            const exerciseCount = exerciseIds.length;
+                            
+                            // 计算总组数
+                            const totalSets = details.length;
+                            
+                            return `
+                                <div class="workout-template-card">
+                                    <h4>${template.name}</h4>
+                                    <p class="workout-template-description">${template.description || '无描述'}</p>
+                                    <div class="workout-template-exercises">
+                                        <strong>包含动作：</strong> ${exerciseCount} 个动作<br>
+                                        <strong>总组数：</strong> ${totalSets} 组
+                                    </div>
+                                    <div class="workout-template-actions">
+                                        <button class="btn btn-sm" onclick="useWorkoutTemplate(${template.id})">使用模板</button>
+                                        <button class="btn btn-sm" onclick="editWorkoutTemplate(${template.id})">编辑</button>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteWorkoutTemplate(${template.id})">删除</button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            } catch (error) {
+                console.error('加载训练模板失败:', error);
+                const workoutTemplatesList = document.getElementById('workout-templates-list');
+                workoutTemplatesList.innerHTML = '<div class="empty-state"><h3>加载训练模板失败</h3><p>请稍后再试。</p></div>';
+            }
+        }
+        
+        // 使用训练模板
+        async function useWorkoutTemplate(id) {
+            try {
+                // 直接跳转到创建训练页面，并传递模板ID作为参数
+                window.location.href = `/html/create-workout.html?templateId=${id}`;
+            } catch (error) {
+                console.error('使用训练模板失败:', error);
+                alert('使用训练模板失败，请稍后再试。');
+            }
+        }
+        
+        // 编辑训练模板
+        async function editWorkoutTemplate(id) {
+            try {
+                // 获取模板详情
+                const response = await API.getWorkoutTemplateByID(id);
+                const template = response.template;
+                if (!template) {
+                    alert('未找到训练模板');
+                    return;
+                }
+                
+                // 显示创建模板表单
+                showCreateWorkoutTemplateForm();
+                
+                // 滚动到页面顶部，方便编辑
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                // 填充模板数据到表单
+                document.getElementById('template-name').value = template.name;
+                document.getElementById('template-description').value = template.description;
+                
+                // 清空现有动作列表
+                const templateExercisesList = document.getElementById('template-exercises-list');
+                templateExercisesList.innerHTML = '';
+                
+                // 解析模板详情JSON字符串
+                let templateDetails = [];
+                try {
+                    templateDetails = JSON.parse(template.details || '[]');
+                } catch (e) {
+                    templateDetails = [];
+                }
+                
+                // 按ExerciseID分组
+                const exercisesByExerciseID = {};
+                templateDetails.forEach(detail => {
+                    if (!exercisesByExerciseID[detail.exercise_id]) {
+                        exercisesByExerciseID[detail.exercise_id] = {
+                            name: detail.exercise_name || '未知动作',
+                            set_number: []
+                        };
+                    }
+                    exercisesByExerciseID[detail.exercise_id].set_number.push({
+                        weight: detail.weight,
+                        reps: detail.target_reps,
+                        rest: detail.rest_time
+                    });
+                });
+                
+                // 添加模板动作到列表
+                Object.entries(exercisesByExerciseID).forEach(([exerciseId, exerciseData]) => {
+                    // 创建动作项
+                    const exerciseItem = document.createElement('div');
+                    exerciseItem.className = 'exercise-item';
+                    exerciseItem.dataset.exerciseId = exerciseId;
+                    
+                    // 构建组HTML
+                    let setsHtml = '';
+                    exerciseData.set_number.forEach((set, index) => {
+                        setsHtml += `
+                            <div class="exercise-set" data-set-index="${index}">
+                                <div class="exercise-set-meta" style="display: flex; align-items: center; gap: 8px;">
+                                    <span>组 ${index + 1}: </span>
+                                    <span>重量: </span>
+                                    <input type="number" class="exercise-item-weight" placeholder="0" style="width: 100px; margin-right: 10px;" value="${set.weight || 0}">
+                                    <span>次数: </span>
+                                    <input type="number" class="exercise-item-reps" placeholder="0" style="width: 100px; margin-right: 10px;" value="${set.reps || 0}">
+                                    <span>休息: </span>
+                                    <input type="number" class="exercise-item-rest" placeholder="60" style="width: 100px; margin-right: 10px;" value="${set.rest || 60}">
+                                    <span>秒</span>
+                                    <div class="exercise-set-actions" style="display: flex; gap: 5px;">
+                                        <button class="btn btn-xs btn-primary set-add-btn" onclick="addSetToExercise(this)" style="width: 50px; height: 25px; padding: 0; display: flex; align-items: center; justify-content: center;">+</button>
+                                        <button class="btn btn-xs btn-danger set-remove-btn" onclick="removeSetFromExercise(this)" style="width: 50px; height: 25px; padding: 0; display: flex; align-items: center; justify-content: center;">-</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    exerciseItem.innerHTML = `
+                        <div class="exercise-item-info" style="display: flex; flex-direction: column; gap: 8px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div class="exercise-item-name">${exerciseData.name}</div>
+                                <button class="btn btn-xs btn-danger" onclick="removeTemplateExercise(this)" style="width: 60px; height: 25px; padding: 0; font-size: 12px; display: flex; align-items: center; justify-content: center;">删除</button>
+                            </div>
+                            <div class="exercise-sets-container">
+                                ${setsHtml}
+                            </div>
+                        </div>
+                    `;
+                    
+                    templateExercisesList.appendChild(exerciseItem);
+                });
+                
+                // 保存模板ID到表单，用于后续更新
+                document.getElementById('create-workout-template-form').dataset.templateId = id;
+            } catch (error) {
+                console.error('编辑训练模板失败:', error);
+                alert('编辑训练模板失败，请稍后再试。');
+            }
+        }
+        
+        // 删除训练模板
+        async function deleteWorkoutTemplate(id) {
+            try {
+                if (confirm('确定要删除这个训练模板吗？')) {
+                    await API.deleteWorkoutTemplate(id);
+                    alert('训练模板已成功删除！');
+                    loadWorkoutTemplatesData();
+                }
+            } catch (error) {
+                console.error('删除训练模板失败:', error);
+                alert('删除训练模板失败，请稍后再试。');
+            }
+        }
+        
+        // 筛选训练历史
+        async function filterWorkouts() {
+            const startDate = document.getElementById('start-date').value;
+            const endDate = document.getElementById('end-date').value;
+            await loadWorkouts(startDate, endDate);
+        }
+        
+        // 重置筛选条件
+        function resetFilters() {
+            document.getElementById('start-date').value = '';
+            document.getElementById('end-date').value = '';
+            loadWorkouts();
+        }
+        
+        // 更新训练统计信息
+        function updateWorkoutStats(workouts) {
+            // 计算总训练次数
+            const totalWorkouts = workouts.length;
+            document.getElementById('total-workouts').textContent = totalWorkouts;
+            
+            // 计算总训练时长
+            const totalDuration = workouts.reduce((sum, workout) => sum + workout.duration, 0);
+            document.getElementById('total-duration').textContent = `${totalDuration}分钟`;
+            
+            // 计算平均评分
+            if (totalWorkouts > 0) {
+                const totalRating = workouts.reduce((sum, workout) => sum + workout.rating, 0);
+                const avgRating = (totalRating / totalWorkouts).toFixed(1);
+                document.getElementById('avg-rating').textContent = `⭐ ${avgRating}`;
+            } else {
+                document.getElementById('avg-rating').textContent = '⭐ 0.0';
+            }
+            
+            // 更新最近训练
+            if (totalWorkouts > 0) {
+                // 按日期排序，获取最新的训练
+                const latestWorkout = workouts.sort((a, b) => new Date(b.date) - new Date(a.date))[0];
+                const latestDate = new Date(latestWorkout.date).toLocaleString();
+                document.getElementById('last-workout').textContent = `${latestDate} - ${latestWorkout.name}`;
+            } else {
+                document.getElementById('last-workout').textContent = '无';
+            }
+        }
+        
+        // 查看训练详情
+        async function viewWorkout(workoutId) {
+            try {
+                const response = await fetch(`/api/workouts/${workoutId}`, {
+                    headers: {
+                        'Authorization': `Bearer ${Auth.getToken()}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const data = await response.json();
+                const workout = data.session;
+                
+                if (!workout) {
+                    alert('训练记录不存在');
+                    return;
+                }
+                
+                // 构建训练详情HTML
+                let detailsHtml = '';
+                if (workout.details && workout.details.length > 0) {
+                    detailsHtml = `
+                        <h4>训练详情</h4>
+                        <table class="data-table" style="margin-top: 15px;">
+                            <thead>
+                                <tr>
+                                    <th>动作名称</th>
+                                    <th>组号</th>
+                                    <th>重量 (kg)</th>
+                                    <th>次数</th>
+                                    <th>休息时间 (秒)</th>
+                                    <th>状态</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${workout.details.map(detail => `
+                                    <tr>
+                                        <td>${detail.Exercise ? detail.Exercise.name : detail.exercise_name}</td>
+                                        <td>${detail.set_number}</td>
+                                        <td>${detail.weight}</td>
+                                        <td>${detail.reps}</td>
+                                        <td>${detail.rest_time}</td>
+                                        <td>
+                                            <span class="status-badge ${detail.status}">
+                                                ${detail.status === 'easy' ? '简单' : detail.status === 'hard' ? '困难' : '正常'}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                }
+                
+                // 显示训练详情模态框
+                const modal = document.createElement('div');
+                modal.className = 'modal show';
+                modal.innerHTML = `
+                    <div class="modal-content" style="max-width: 800px;">
+                        <div class="modal-header">
+                            <h3>训练详情</h3>
+                            <button class="close-btn" onclick="this.closest('.modal').remove()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="workout-detail-info">
+                                <h4>${workout.name}</h4>
+                                <div class="workout-meta" style="margin: 10px 0;">
+                                    <span>日期: ${new Date(workout.date).toLocaleString()}</span><br>
+                                    <span>时长: ${workout.duration}分钟</span><br>
+                                    <span>评分: ⭐ ${workout.rating}</span>
+                                </div>
+                                ${workout.notes ? `<div class="workout-notes" style="margin: 15px 0;"><strong>备注:</strong><p>${workout.notes}</p></div>` : ''}
+                            </div>
+                            ${detailsHtml}
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn" onclick="this.closest('.modal').remove()">关闭</button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+            } catch (error) {
+                console.error('查看训练详情失败:', error);
+                alert('查看训练详情失败，请稍后再试。');
+            }
+        }
+
+        // 深色模式切换功能
+        function toggleDarkMode() {
+            const body = document.body;
+            const themeToggle = document.getElementById('theme-toggle');
+            const logoImage = document.getElementById('logo-image');
+            
+            // 切换深色模式类
+            body.classList.toggle('dark-mode');
+            
+            // 更新按钮文本和图标
+            if (body.classList.contains('dark-mode')) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i> 浅色模式';
+                // 切换到深色模式LOGO
+                if (logoImage) {
+                    logoImage.src = '/html/images/SHI·MIZ_B.png';
+                }
+                // 保存到本地存储
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i> 深色模式';
+                // 切换到浅色模式LOGO
+                if (logoImage) {
+                    logoImage.src = '/html/images/SHI·MIZ.png';
+                }
+                // 保存到本地存储
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // 初始化主题
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const body = document.body;
+            const themeToggle = document.getElementById('theme-toggle');
+            const logoImage = document.getElementById('logo-image');
+            
+            if (savedTheme === 'dark') {
+                body.classList.add('dark-mode');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i> 浅色模式';
+                // 显示深色模式LOGO
+                if (logoImage) {
+                    logoImage.src = '/html/images/SHI·MIZ_B.png';
+                }
+            } else {
+                body.classList.remove('dark-mode');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i> 深色模式';
+                // 显示浅色模式LOGO
+                if (logoImage) {
+                    logoImage.src = '/html/images/SHI·MIZ.png';
+                }
+            }
+        }
+
+        // 在页面加载时初始化主题
+        document.addEventListener('DOMContentLoaded', function() {
+            initTheme();
+        });
+    </script>
+</body>
+</html>
